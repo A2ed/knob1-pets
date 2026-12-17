@@ -1,6 +1,6 @@
 # Zuzu on Knob1
 
-Hold **Fn**, turn the upper dial to **Zuzu**, then release Fn. **Codex** brings back Pip. The same [local bridge](../bridge/README.md) follows either pet over USB. Allow up to ten seconds for the first update when switching directly between pets.
+Hold **Fn**, turn the upper dial to **Zuzu**, then release Fn. **Codex** brings back Pip. The same [local bridge](../bridge/README.md) follows either pet over USB or paired Bluetooth. Allow up to ten seconds for the first update when switching directly between pets.
 
 ![Simulated animation of all six states](Zuzu.gif)
 

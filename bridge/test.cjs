@@ -100,3 +100,29 @@ test('switching pets routes only to the selected process, even if both are loade
   assert.equal(display('idle',unknown.hid),'other screen')
   assert.equal(unknown.messages.length,1)
 })
+test('Bluetooth vendor reports tolerate interleaved non-vendor traffic and reconnects',()=>{
+  const d=device('local.codex.zuzu',14)
+  const usb=d.hid.devices()[0]
+  const ble={...usb,product:'knob1 #1'}
+  const keys={...ble,usagePage:1,usage:6}
+  let reports=[keys]
+  d.hid.devices=()=>reports
+  const original=d.hid.HID
+  d.hid.HID=class extends original {
+    skip=true
+    readTimeout(){
+      this.skip=!this.skip
+      return this.skip ? super.readTimeout() : [1,0,0]
+    }
+  }
+  assert.equal(display('working',d.hid),'disconnected')
+  reports=[keys,ble]
+  assert.equal(display('working',d.hid),'sent')
+  assert.equal(d.messages[2].method,'wlsdk.14.codex.status')
+  reports=[usb,ble]
+  assert.equal(display('idle',d.hid),'multiple devices')
+  reports=[{...ble,product:'knob1 #2'}]
+  assert.equal(display('idle',d.hid),'sent')
+  reports=[usb]
+  assert.equal(display('done',d.hid),'sent')
+})

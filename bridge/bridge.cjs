@@ -21,7 +21,7 @@ function tick() {
   if (state===lastState && now<nextSend && now>=previousTime) return
   previousTime=now
   if(state) {
-    try { connection=display(state) } catch { connection='USB unavailable' }
+    try { connection=display(state) } catch (error) { connection=/not permitted/i.test(error.message) ? 'HID access denied' : 'HID unavailable' }
   }
   lastState=state
   nextSend=now+(connection==='sent' ? 10000 : 4000)
