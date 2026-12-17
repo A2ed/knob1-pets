@@ -1,0 +1,6 @@
+{
+  "bundle": "local.codex.status",
+  "display_name": "Codex",
+  "version": "0.2.0",
+  "description": "Pip the pixel tabby, animated locally from Codex activity."
+}

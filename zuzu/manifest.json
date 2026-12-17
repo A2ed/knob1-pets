@@ -1,0 +1,6 @@
+{
+  "bundle": "local.codex.zuzu",
+  "display_name": "Zuzu",
+  "version": "1.0.0",
+  "description": "A little green visitor with big eyes and a flying saucer. Tracks local Codex activity."
+}
